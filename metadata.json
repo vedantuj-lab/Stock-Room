@@ -1,0 +1,6 @@
+{
+  "name": "StockRoom — Inventory Management System",
+  "description": "Centralized inventory operations platform for Zenmark Digital. Every Item. Every Location. Accounted For.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
