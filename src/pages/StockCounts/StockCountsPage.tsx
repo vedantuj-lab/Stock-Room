@@ -498,6 +498,7 @@ export const StockCountsPage: React.FC = () => {
                         ? physicalNum - line.systemQty
                         : line.differenceQty;
                     const editable = activeCount.status === 'IN_PROGRESS';
+                    const isBlindCount = editable && tier !== 'ADMIN' && tier !== 'MANAGER';
 
                     return (
                       <tr key={line.id} className="hover:bg-[#F5F2EA]/50">
@@ -508,7 +509,7 @@ export const StockCountsPage: React.FC = () => {
                           <p className="font-mono text-xs text-[#5B635E]">{line.sku}</p>
                         </td>
                         <td className="px-3 py-2.5 text-right font-mono tabular-nums">
-                          {line.systemQty}
+                          {isBlindCount ? <span className="text-[#69716B] font-sans italic text-xs">Hidden (Blind Count)</span> : line.systemQty}
                         </td>
                         <td className="px-3 py-2.5 text-right">
                           {editable ? (
@@ -532,14 +533,16 @@ export const StockCountsPage: React.FC = () => {
                         </td>
                         <td
                           className={`px-3 py-2.5 text-right font-mono font-semibold tabular-nums ${
-                            diff < 0
-                              ? 'text-[#AD2F31]'
-                              : diff > 0
-                                ? 'text-[#135944]'
-                                : 'text-[#5B635E]'
+                            isBlindCount
+                              ? 'text-[#69716B] font-sans italic text-xs font-normal'
+                              : diff < 0
+                                ? 'text-[#AD2F31]'
+                                : diff > 0
+                                  ? 'text-[#135944]'
+                                  : 'text-[#5B635E]'
                           }`}
                         >
-                          {diff > 0 ? `+${diff}` : diff}
+                          {isBlindCount ? 'Calculated on Submit' : (diff > 0 ? `+${diff}` : diff)}
                         </td>
                         <td className="px-3 py-2.5">
                           {editable ? (
@@ -551,7 +554,7 @@ export const StockCountsPage: React.FC = () => {
                                   [line.id]: { ...draft, reason: e.target.value },
                                 })
                               }
-                              placeholder="Reason if variance exists..."
+                              placeholder="Reason if variance exists (required for OTHER)..."
                               className="h-8 w-full min-w-[200px] rounded-md border border-[#DDDCD2] bg-[#F5F2EA] px-2.5 text-xs focus:border-[#5946B8] focus:outline-none"
                             />
                           ) : (
@@ -578,26 +581,34 @@ export const StockCountsPage: React.FC = () => {
 
               {activeCount.status === 'PENDING_APPROVAL' && (
                 <>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setConfirmDecision({ count: activeCount, decision: 'REJECTED' })
-                    }
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#D95355] px-4 py-2 font-semibold text-[#AD2F31] hover:bg-[#D95355]/10"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                    <span>Reject Count</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setConfirmDecision({ count: activeCount, decision: 'APPROVED' })
-                    }
-                    className="inline-flex items-center gap-1.5 rounded-md bg-[#176B52] px-4 py-2 font-semibold text-[#FCFBF8] hover:bg-[#135944]"
-                  >
-                    <Check className="h-3.5 w-3.5" />
-                    <span>Approve &amp; Post Ledger Adjustments</span>
-                  </button>
+                  {activeCount.assignedEmployeeId === session?.user.id ? (
+                    <span className="text-xs font-medium text-[#7A590D]">
+                      Counter cannot approve their own count sheet (BRD Rule 6).
+                    </span>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setConfirmDecision({ count: activeCount, decision: 'REJECTED' })
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-md border border-[#D95355] px-4 py-2 font-semibold text-[#AD2F31] hover:bg-[#D95355]/10"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                        <span>Reject Count</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setConfirmDecision({ count: activeCount, decision: 'APPROVED' })
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-md bg-[#176B52] px-4 py-2 font-semibold text-[#FCFBF8] hover:bg-[#135944]"
+                      >
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Approve &amp; Post Ledger Adjustments</span>
+                      </button>
+                    </>
+                  )}
                 </>
               )}
             </div>
