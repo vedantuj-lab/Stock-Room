@@ -41,11 +41,21 @@ export function useSerializedDevices() {
   });
 }
 
-export function useInventoryBalances() {
-  const { activeCompanyId } = useAppContext();
+export function useInventoryBalances(locationId?: string) {
+  const { activeCompanyId, activeLocationId } = useAppContext();
+  const effectiveLocationId = locationId || activeLocationId;
   return useQuery({
-    queryKey: ['balances', activeCompanyId],
-    queryFn: () => inventoryService.getInventoryBalances(activeCompanyId),
+    queryKey: ['balances', activeCompanyId, effectiveLocationId],
+    queryFn: () => inventoryService.getInventoryBalances(activeCompanyId, effectiveLocationId),
+  });
+}
+
+export function useLedgerOnHand(locationId?: string) {
+  const { activeCompanyId, activeLocationId } = useAppContext();
+  const effectiveLocationId = locationId || activeLocationId;
+  return useQuery({
+    queryKey: ['ledgerOnHand', activeCompanyId, effectiveLocationId],
+    queryFn: () => inventoryService.getInventoryBalances(activeCompanyId, effectiveLocationId),
   });
 }
 

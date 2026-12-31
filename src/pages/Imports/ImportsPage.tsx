@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import * as XLSX from 'xlsx';
 import { useQueryClient } from '@tanstack/react-query';
-import { Download, FileSpreadsheet, Play, Upload } from 'lucide-react';
+import { AlertTriangle, Download, FileSpreadsheet, Play, Upload } from 'lucide-react';
 import { useImportJobs } from '../../hooks/useInventoryData';
 import { useAppContext } from '../../context/AppContext';
 import { inventoryService } from '../../services/inventoryService';
+import { IS_MOCK_ADAPTER_ACTIVE } from '../../services/apiClient';
 import type { ImportJob } from '../../types/inventory';
 import { DataTable, ColumnDef } from '../../components/common/DataTable';
 import { StatusTag } from '../../components/common/StatusTag';
@@ -269,6 +270,18 @@ export const ImportsPage: React.FC = () => {
         title="Data Migration & Import Centre"
         subtitle="Idempotent CSV and XLSX batch ingestion: Upload → Preview → Map Columns → Validate → Process → Row-Level Report."
       />
+
+      {!IS_MOCK_ADAPTER_ACTIVE && (
+        <div className="flex items-start gap-3 rounded-md border border-[#D5A52E]/45 bg-[#D5A52E]/12 p-4 text-xs text-[#20232C]">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#7A590D]" />
+          <div>
+            <p className="font-semibold text-[#7A590D]">Backend Integration Pending</p>
+            <p className="mt-0.5 text-[#5B635E]">
+              Data Migration API routes (<code className="font-mono text-xs">/api/imports</code>) are not currently registered in the live backend server. Migration batch processing remains isolated. Switch to development adapter mode (<code className="font-mono text-xs">VITE_USE_MOCK_ADAPTER=true</code>) to simulate offline data ingestion and validation reporting.
+            </p>
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
         <div className="sr-card-interactive rounded-md border border-[#DDDCD2] bg-[#FCFBF8] p-4">

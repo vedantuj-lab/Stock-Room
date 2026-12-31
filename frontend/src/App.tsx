@@ -1,26 +1,26 @@
 import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { AppProvider, useAppContext } from './context/AppContext';
-import { AppShell } from './components/layout/AppShell';
-import { LandingPage } from './pages/Landing/LandingPage';
-import { LoginPage } from './pages/Auth/LoginPage';
-import { AdminDashboardPage } from './pages/Dashboard/AdminDashboardPage';
-import { ManagerDashboardPage } from './pages/Dashboard/ManagerDashboardPage';
-import { StaffDashboardPage } from './pages/Dashboard/StaffDashboardPage';
-import { InventoryPage } from './pages/Inventory/InventoryPage';
-import { ProductsPage } from './pages/Products/ProductsPage';
-import { ReceivingPage } from './pages/Receiving/ReceivingPage';
-import { TransfersPage } from './pages/Transfers/TransfersPage';
-import { StockCountsPage } from './pages/StockCounts/StockCountsPage';
-import { ServiceCentrePage } from './pages/ServiceCentre/ServiceCentrePage';
-import { OrganisationsPage } from './pages/Organisations/OrganisationsPage';
-import { ImportsPage } from './pages/Imports/ImportsPage';
-import { ReportsPage } from './pages/Reports/ReportsPage';
-import { ActivityLogPage } from './pages/ActivityLog/ActivityLogPage';
-import { SettingsPage } from './pages/Settings/SettingsPage';
-import { HelpSupportPage } from './pages/Help/HelpSupportPage';
-import { canAccessRoute, getRoleHomeRoute } from './auth/rbac';
+import { AppProvider, useAppContext } from '../../src/context/AppContext';
+import { AppShell } from '../../src/components/layout/AppShell';
+import { LandingPage } from '../../src/pages/Landing/LandingPage';
+import { LoginPage } from '../../src/pages/Auth/LoginPage';
+import { AdminDashboardPage } from '../../src/pages/Dashboard/AdminDashboardPage';
+import { ManagerDashboardPage } from '../../src/pages/Dashboard/ManagerDashboardPage';
+import { StaffDashboardPage } from '../../src/pages/Dashboard/StaffDashboardPage';
+import { InventoryPage } from '../../src/pages/Inventory/InventoryPage';
+import { ProductsPage } from '../../src/pages/Products/ProductsPage';
+import { ReceivingPage } from '../../src/pages/Receiving/ReceivingPage';
+import { TransfersPage } from '../../src/pages/Transfers/TransfersPage';
+import { StockCountsPage } from '../../src/pages/StockCounts/StockCountsPage';
+import { ServiceCentrePage } from '../../src/pages/ServiceCentre/ServiceCentrePage';
+import { OrganisationsPage } from '../../src/pages/Organisations/OrganisationsPage';
+import { ImportsPage } from '../../src/pages/Imports/ImportsPage';
+import { ReportsPage } from '../../src/pages/Reports/ReportsPage';
+import { ActivityLogPage } from '../../src/pages/ActivityLog/ActivityLogPage';
+import { SettingsPage } from '../../src/pages/Settings/SettingsPage';
+import { HelpSupportPage } from '../../src/pages/Help/HelpSupportPage';
+import { canAccessRoute, getRoleHomeRoute } from '../../src/auth/rbac';
 
 const queryClient = new QueryClient({
   defaultOptions: {
